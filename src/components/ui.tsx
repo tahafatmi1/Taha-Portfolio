@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import type { MouseEvent, PropsWithChildren, ReactNode } from 'react'
+import { useRouter } from '../router'
 
 export function SectionLabel({ children }: PropsWithChildren) {
   return <div className="section-label"><span />{children}</div>
@@ -36,6 +37,7 @@ export function MagneticLink({ href, children, variant = 'primary', download, ta
   ariaLabel?: string
 }) {
   const reduced = useReducedMotion()
+  const { navigate } = useRouter()
   const move = (event: MouseEvent<HTMLAnchorElement>) => {
     if (reduced || window.innerWidth < 900) return
     const rect = event.currentTarget.getBoundingClientRect()
@@ -51,6 +53,11 @@ export function MagneticLink({ href, children, variant = 'primary', download, ta
       download={download}
       target={target}
       rel={target ? 'noreferrer' : undefined}
+      onClick={(event) => {
+        if (!href.startsWith('/') || target || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+        event.preventDefault()
+        navigate(href)
+      }}
       onMouseMove={move}
       onMouseLeave={reset}
       aria-label={ariaLabel}

@@ -6,7 +6,7 @@ import { ResponsiveImage } from './ResponsiveImage'
 export function CertificationCard({ certification }: { certification: Certification }) {
   const content = (
     <>
-      <div className={`cert-mark ${certification.badge ? 'has-badge' : ''} ${certification.badgeVariant === 'logo' ? 'logo-badge' : ''}`} style={{ color: certification.accent }}>
+      <div className={`cert-mark ${certification.badge ? 'has-badge' : ''} ${certification.badgeVariant === 'logo' ? 'logo-badge' : ''} ${certification.badgeVariant === 'thumbnail' ? 'thumbnail-badge' : ''}`} style={{ color: certification.accent }}>
         {certification.badge ? <ResponsiveImage image={certification.badge} alt={`${certification.title} certification badge`} loading="lazy" decoding="async" /> : certification.mark}
       </div>
       <h3>{certification.title}</h3>

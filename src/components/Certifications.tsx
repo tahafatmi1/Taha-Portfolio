@@ -21,7 +21,7 @@ export function Certifications() {
       <div className="cert-track" ref={trackRef}>
         {certifications.map((certification) => <CertificationCard key={certification.title} certification={certification} />)}
       </div>
-      <p className="asset-note">Badge artwork and credential links can be connected as soon as you share them.</p>
+      <p className="asset-note">Use the arrows or swipe to explore. Linked credentials open their public verification page.</p>
     </section>
   )
 }

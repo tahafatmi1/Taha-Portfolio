@@ -23,6 +23,20 @@ export function projectImage(name: string): ResponsiveImageAsset {
   }
 }
 
+export function projectGalleryImage(name: string, sourceWidth: number, sourceHeight: number): ResponsiveImageAsset {
+  const width = Math.min(1400, sourceWidth)
+  const height = Math.round(width * (sourceHeight / sourceWidth))
+
+  return {
+    src: `/optimized/project-gallery/${name}-1400.webp`,
+    avifSrcSet: `/optimized/project-gallery/${name}-1400.avif 1400w`,
+    webpSrcSet: `/optimized/project-gallery/${name}-1400.webp 1400w`,
+    sizes: 'min(92vw, 1400px)',
+    width,
+    height,
+  }
+}
+
 export function certificateImage(name: string, sourceWidth = 1, sourceHeight = 1): ResponsiveImageAsset {
   const width = 480
   const height = Math.round(width * (sourceHeight / sourceWidth))

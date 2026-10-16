@@ -4,5 +4,6 @@ import '@fontsource-variable/manrope'
 import '@fontsource-variable/space-grotesk'
 import './index.css'
 import App from './App'
+import { RouterProvider } from './router'
 
-createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>)
+createRoot(document.getElementById('root')!).render(<StrictMode><RouterProvider><App /></RouterProvider></StrictMode>)

@@ -10,7 +10,22 @@ const publicRoot = path.join(repositoryRoot, 'public')
 const outputRoot = path.join(publicRoot, 'optimized')
 const cacheFile = path.join(outputRoot, '.image-cache.json')
 const supportedImage = /\.(png|jpe?g|webp)$/i
-const pipelineVersion = 'responsive-images-v1-project-2x1-avif54-webp78'
+const pipelineVersion = 'responsive-images-v3-all-project-galleries-avif54-webp78'
+const galleryProjectNames = new Set([
+  '5-collision-guys-tampa-homepage',
+  'contour-cabinets-homepage',
+  'contour-cabinets-shop',
+  'crash-claim-homepage',
+  'eurobahn-collision-center',
+  'gpf-about-us',
+  'gpf-homepage',
+  'gpf-vision-for-the-future',
+  'js-garden-works-homepage',
+  'uptown-dance-homepage',
+  'uptown-admin-dashboard',
+  'uptown-member-dashboard',
+  'zion-construction-homepage',
+])
 
 if (!outputRoot.startsWith(`${publicRoot}${path.sep}`)) {
   throw new Error('Refusing to write optimized images outside the public directory.')
@@ -40,8 +55,8 @@ async function writeVariant(source, destination, resize, format) {
   await pipeline.webp({ quality: 78, alphaQuality: 90, effort: 4, smartSubsample: true }).toFile(destination)
 }
 
-async function optimizeCollection({ sourceDirectory, outputDirectory, widths, resizeForWidth }) {
-  const images = await listImages(sourceDirectory)
+async function optimizeCollection({ sourceDirectory, outputDirectory, widths, resizeForWidth, includeImage }) {
+  const images = (await listImages(sourceDirectory)).filter((image) => !includeImage || includeImage(image))
   await mkdir(outputDirectory, { recursive: true })
 
   for (const image of images) {
@@ -107,6 +122,14 @@ async function optimizeImages() {
     outputDirectory: path.join(outputRoot, 'projects'),
     widths: [640, 1200],
     resizeForWidth: (width) => ({ width, height: Math.round(width / 2), fit: 'cover', position: 'top' }),
+  })
+
+  await optimizeCollection({
+    sourceDirectory: path.join(sourceRoot, 'projects'),
+    outputDirectory: path.join(outputRoot, 'project-gallery'),
+    widths: [1400],
+    resizeForWidth: (width) => ({ width, fit: 'inside', withoutEnlargement: true }),
+    includeImage: (image) => galleryProjectNames.has(image.name),
   })
 
   const certificateCount = await optimizeCollection({

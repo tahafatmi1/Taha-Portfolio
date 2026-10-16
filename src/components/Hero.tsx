@@ -20,7 +20,7 @@ function Portrait() {
           <span>Your photo will appear here</span>
         </div>
       )}
-      <div className="tech-label label-a">PORT—01</div>
+      <div className="tech-label label-a">PORT-01</div>
       <div className="tech-label label-b">24.8607 / 67.0011</div>
       <div className="availability"><span>STATUS</span><strong>{profile.availability.toUpperCase()} <i /></strong></div>
       <div className="portrait-code"><em>&lt;code&gt;</em> I turn ideas into interactive digital solutions. <em>&lt;/code&gt;</em></div>
@@ -32,18 +32,23 @@ export function Hero() {
   return (
     <section id="home" className="hero section-shell">
       <motion.div className="hero-copy" initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.07, delayChildren: 0.12 } } }}>
-        <motion.div variants={reveal} className="hero-kicker">HELLO, I&apos;M</motion.div>
+        <motion.div variants={reveal} className="hero-kicker">FULL-STACK WEB DEVELOPER / DIGITAL PRODUCT BUILDER</motion.div>
         <div className="name-mask"><motion.h1 variants={reveal}>TAHA <span>FATMI.</span></motion.h1></div>
-        <motion.p variants={reveal} className="hero-role">WEB DEVELOPER</motion.p>
+        <motion.p variants={reveal} className="hero-role">I BUILD SYSTEMS THAT MOVE BUSINESS FORWARD.</motion.p>
         <motion.div variants={reveal} className="orange-rule" />
-        <motion.p variants={reveal} className="hero-description">I build modern websites and web applications with clean code, thoughtful design and exceptional user experiences. I also work with AI, data and automation to create smarter digital solutions.</motion.p>
+        <motion.p variants={reveal} className="hero-description">From custom WordPress platforms and commerce to React applications, payments and automation, I turn complex requirements into fast, scalable digital experiences people can actually use.</motion.p>
         <motion.div variants={reveal} className="hero-actions">
-          <MagneticLink href="#projects">VIEW MY WORK</MagneticLink>
+          <MagneticLink href="/projects">EXPLORE CASE STUDIES</MagneticLink>
           {profile.cv ? (
             <a className="download-button" href={profile.cv} target="_blank" rel="noreferrer" data-cursor="link">VIEW RESUME <ExternalLink size={16} /></a>
           ) : (
             <a className="download-button" href={`mailto:${profile.email}?subject=Resume request`} data-cursor="link">REQUEST RESUME <ExternalLink size={16} /></a>
           )}
+        </motion.div>
+        <motion.div variants={reveal} className="hero-proof" aria-label="Core capabilities">
+          <span><strong>10+</strong> Shipped experiences</span>
+          <span><strong>End-to-end</strong> Strategy to launch</span>
+          <span><strong>Business-first</strong> Engineering</span>
         </motion.div>
         <motion.div variants={reveal} className="social-row">
           {profile.social.github ? <a href={profile.social.github} target="_blank" rel="noreferrer" aria-label="GitHub" data-cursor="link"><Github /></a> : <span className="social-pending" title="GitHub profile ready to connect"><Github /></span>}

@@ -69,7 +69,7 @@ export function HomePage() {
         ))}
       </section>
 
-      <section className="home-selected home-selected-heading section-shell" id="projects">
+      <section className="home-selected home-selected-heading section-shell">
         <div className="home-section-header">
           <div>
             <span className="editorial-index">02 / SELECTED WORK</span>

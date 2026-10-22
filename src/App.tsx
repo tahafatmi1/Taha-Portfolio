@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import Lenis from 'lenis'
 import { Background } from './components/Background'
@@ -50,7 +50,13 @@ function resolveRoute(path: string): RouteContent {
   }
 
   if (path.startsWith('/projects/')) {
-    const slug = decodeURIComponent(path.slice('/projects/'.length))
+    const encodedSlug = path.slice('/projects/'.length)
+    let slug = ''
+    try {
+      slug = decodeURIComponent(encodedSlug)
+    } catch {
+      slug = ''
+    }
     const project = projects.find((item) => projectSlug(item.title) === slug)
     if (project) {
       return {
@@ -104,6 +110,8 @@ export default function App() {
   const progress = useScrollProgress()
   const { path } = useRouter()
   const route = resolveRoute(path)
+  const mainRef = useRef<HTMLElement>(null)
+  const previousPathRef = useRef(path)
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -136,13 +144,21 @@ export default function App() {
     canonical.href = `${window.location.origin}${path}`
   }, [path, route.description, route.title])
 
+  useEffect(() => {
+    if (previousPathRef.current === path) return
+    previousPathRef.current = path
+    const frame = requestAnimationFrame(() => mainRef.current?.focus({ preventScroll: true }))
+    return () => cancelAnimationFrame(frame)
+  }, [path])
+
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
       <Background />
       <div className="scroll-progress" style={{ transform: `scaleX(${progress})` }} />
       <Navbar />
-      <main id="main">
+      <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">{route.title}</div>
+      <main id="main" ref={mainRef} tabIndex={-1} aria-label={route.title}>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={path}

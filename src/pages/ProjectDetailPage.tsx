@@ -19,6 +19,8 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
   const [galleryOpen, setGalleryOpen] = useState(false)
   const [activeImage, setActiveImage] = useState(0)
   const gallery = project.galleryImages ?? project.images ?? (project.image ? [project.image] : [])
+  const heroImage = project.image ?? project.images?.[0] ?? project.galleryImages?.[0]
+  const hasVerifiedLiveSite = Boolean(project.liveUrl && project.qaStatus === 'live')
   const projectIndex = projects.findIndex((item) => item.title === project.title)
   const nextProject = projects[(projectIndex + 1) % projects.length]
   const details = project.caseStudy
@@ -39,7 +41,7 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
           <motion.h1 variants={reveal}>{project.title}</motion.h1>
           <motion.p variants={reveal} className="case-study-lede">{details?.headline ?? project.description}</motion.p>
           <motion.div variants={reveal} className="case-study-actions">
-            {project.liveUrl && (
+            {hasVerifiedLiveSite && (
               <a className="magnetic-button" href={project.liveUrl} target="_blank" rel="noreferrer">
                 VISIT LIVE PROJECT <ExternalLink size={16} />
               </a>
@@ -51,19 +53,19 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
         <motion.aside className="case-study-meta" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.28 }}>
           <div><span>Discipline</span><strong>{project.category}</strong></div>
           <div><span>Capabilities</span><strong>{project.technologies.slice(0, 3).join(' / ')}</strong></div>
-          <div><span>Delivery</span><strong>{project.liveUrl ? 'Production website' : 'Product concept'}</strong></div>
+          <div><span>Delivery</span><strong>{hasVerifiedLiveSite ? 'Production website' : project.qaStatus === 'deployment-issue' ? 'Archived preview' : 'Product concept'}</strong></div>
         </motion.aside>
       </section>
 
       <section className="case-study-showcase section-shell">
-        {gallery.length > 0 ? (
+        {heroImage ? (
           <button
             type="button"
             className="case-study-image-button"
             onClick={() => setGalleryOpen(true)}
             aria-label={`Open ${project.title} screenshot gallery`}
           >
-            <ResponsiveImage image={gallery[0]} alt={`${project.title} interface preview`} loading="eager" decoding="async" />
+            <ResponsiveImage image={heroImage} alt={`${project.title} interface preview`} loading="eager" decoding="async" />
             <span><Maximize2 size={16} /> EXPLORE FULL GALLERY</span>
           </button>
         ) : (

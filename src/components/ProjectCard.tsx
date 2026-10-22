@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowUpRight, BarChart3, Bot, ChevronLeft, ChevronRight, ExternalLink, Github, LayoutDashboard, Maximize2 } from 'lucide-react'
+import { ArrowUpRight, BarChart3, Bot, ChevronLeft, ChevronRight, ExternalLink, LayoutDashboard, Maximize2 } from 'lucide-react'
 import type { Project } from '../data/projects'
 import { AppLink, projectSlug } from '../router'
 import { ProjectGalleryModal } from './ProjectGalleryModal'
@@ -36,6 +36,7 @@ function ProjectVisual({ type }: { type: NonNullable<Project['visual']> }) {
 
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
   const screenshots = project.images ?? (project.image ? [project.image] : [])
+  const hasVerifiedLiveSite = Boolean(project.liveUrl && project.qaStatus === 'live')
   const [screenshotIndex, setScreenshotIndex] = useState(0)
   const [isGalleryOpen, setIsGalleryOpen] = useState(false)
   const closeGallery = useCallback(() => setIsGalleryOpen(false), [])
@@ -80,14 +81,8 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
         <div className="tech-list">{project.technologies.map((technology) => <span key={technology}>{technology}</span>)}</div>
         <div className="project-action-row">
           <AppLink className="project-site-link project-case-link" to={`/projects/${projectSlug(project.title)}`}>VIEW CASE STUDY <ArrowUpRight size={14} /></AppLink>
-          {project.liveUrl && <a className="project-site-link" href={project.liveUrl} target="_blank" rel="noreferrer">LIVE SITE <ExternalLink size={14} /></a>}
+          {hasVerifiedLiveSite && <a className="project-site-link" href={project.liveUrl} target="_blank" rel="noreferrer">LIVE SITE <ExternalLink size={14} /></a>}
         </div>
-        {(project.githubUrl || project.liveUrl) && (
-          <div className="project-links">
-            {project.githubUrl && <a href={project.githubUrl} target="_blank" rel="noreferrer" aria-label={`View ${project.title} on GitHub`}><Github size={16} /></a>}
-            {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer" aria-label={`Visit ${project.title}`} title="View website"><ArrowUpRight /></a>}
-          </div>
-        )}
       </div>
       {isGalleryOpen && project.galleryImages && (
         <ProjectGalleryModal

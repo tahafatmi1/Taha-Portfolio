@@ -1,3 +1,6 @@
+import { Pause, Play } from 'lucide-react'
+import { useState } from 'react'
+
 const services = [
   'Custom WordPress Development',
   'React Web Applications',
@@ -18,8 +21,20 @@ function MarqueeItems({ hidden = false }: { hidden?: boolean }) {
 }
 
 export function ProjectMarquee() {
+  const [paused, setPaused] = useState(false)
+
   return (
-    <aside className="project-marquee" aria-label="Web development services">
+    <aside className={`project-marquee ${paused ? 'is-paused' : ''}`} aria-label="Web development services">
+      <button
+        type="button"
+        className="project-marquee-toggle"
+        onClick={() => setPaused((current) => !current)}
+        aria-pressed={paused}
+        aria-label={paused ? 'Play services marquee' : 'Pause services marquee'}
+      >
+        {paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
+        <span>{paused ? 'Play' : 'Pause'}</span>
+      </button>
       <div className="project-marquee-track">
         <MarqueeItems />
         <MarqueeItems hidden />

@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components -- this small router intentionally colocates hooks and link components */
-import { createContext, type MouseEvent, type PropsWithChildren, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, type AriaAttributes, type MouseEvent, type PropsWithChildren, useContext, useEffect, useMemo, useState } from 'react'
 
 type RouterContextValue = {
   path: string
@@ -43,10 +43,11 @@ export function useRouter() {
   return value
 }
 
-export function AppLink({ to, className, children, ariaLabel, onNavigate }: PropsWithChildren<{
+export function AppLink({ to, className, children, ariaLabel, ariaCurrent, onNavigate }: PropsWithChildren<{
   to: string
   className?: string
   ariaLabel?: string
+  ariaCurrent?: AriaAttributes['aria-current']
   onNavigate?: () => void
 }>) {
   const { navigate } = useRouter()
@@ -57,7 +58,7 @@ export function AppLink({ to, className, children, ariaLabel, onNavigate }: Prop
     navigate(to)
   }
 
-  return <a href={to} className={className} aria-label={ariaLabel} onClick={handleClick}>{children}</a>
+  return <a href={to} className={className} aria-label={ariaLabel} aria-current={ariaCurrent} onClick={handleClick}>{children}</a>
 }
 
 export function projectSlug(title: string) {

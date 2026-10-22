@@ -70,6 +70,7 @@ export function Navbar() {
               key={item.to}
               to={item.to}
               className={isActive(item.to) ? 'active' : undefined}
+              ariaCurrent={isActive(item.to) ? 'page' : undefined}
             >
               {item.label}
             </AppLink>
@@ -113,6 +114,7 @@ export function Navbar() {
                 <AppLink
                   to={item.to}
                   className={isActive(item.to) ? 'active' : undefined}
+                  ariaCurrent={isActive(item.to) ? 'page' : undefined}
                   onNavigate={() => setOpen(false)}
                 >
                   {item.label}<span>0{index + 1}</span>

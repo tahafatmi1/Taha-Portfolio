@@ -7,7 +7,7 @@
     "optimize:images": "node scripts/optimize-images.mjs",
     "predev": "npm run optimize:images",
     "dev": "vite",
-    "prebuild": "npm run optimize:images",
+    "prebuild": "npm run optimize:images && node scripts/generate-seo.mjs",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "lint": "eslint ."

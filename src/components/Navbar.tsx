@@ -8,7 +8,6 @@ const navItems = [
   { label: 'About', to: '/about' },
   { label: 'Work', to: '/projects' },
   { label: 'Skills', to: '/skills' },
-  { label: 'Credentials', to: '/certifications' },
   { label: 'Experience', to: '/experience' },
   { label: 'Contact', to: '/contact' },
 ] as const
@@ -61,7 +60,7 @@ export function Navbar() {
       <div className="nav-inner">
         <AppLink to="/" className="brand" ariaLabel="Taha Fatmi — home">
           <strong>TF<span>.</span></strong>
-          <span className="brand-copy">TAHA FATMI<small>WEB DEVELOPER</small></span>
+          <span className="brand-copy">TAHA FATMI<small>FULL-STACK DEVELOPER</small></span>
         </AppLink>
 
         <nav className="desktop-nav" aria-label="Main navigation">

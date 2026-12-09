@@ -36,7 +36,7 @@ function resolveRoute(path: string): RouteContent {
   if (path === '/about') {
     return {
       page: <AboutPage />,
-      title: 'About Taha Fatmi - Web Developer & Product Builder',
+      title: 'About Taha Fatmi - Full-Stack Developer & Product Builder',
       description: 'Learn how Taha Fatmi combines business thinking, interface design and engineering to build maintainable websites and web applications.',
     }
   }

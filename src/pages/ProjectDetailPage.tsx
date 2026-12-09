@@ -20,7 +20,7 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
   const [activeImage, setActiveImage] = useState(0)
   const gallery = project.galleryImages ?? project.images ?? (project.image ? [project.image] : [])
   const heroImage = project.image ?? project.images?.[0] ?? project.galleryImages?.[0]
-  const hasVerifiedLiveSite = Boolean(project.liveUrl && project.qaStatus === 'live')
+  const hasVerifiedLiveSite = Boolean(project.liveUrl && (project.qaStatus === 'live' || project.qaStatus === 'preview'))
   const projectIndex = projects.findIndex((item) => item.title === project.title)
   const nextProject = projects[(projectIndex + 1) % projects.length]
   const details = project.caseStudy
@@ -46,6 +46,11 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
                 VISIT LIVE PROJECT <ExternalLink size={16} />
               </a>
             )}
+            {project.githubUrl && (
+              <a className="case-study-contact" href={project.githubUrl} target="_blank" rel="noreferrer">
+                VIEW CODE <ExternalLink size={16} />
+              </a>
+            )}
             <AppLink to="/contact" className="case-study-contact">BUILD SOMETHING TOGETHER <ArrowRight size={16} /></AppLink>
           </motion.div>
         </motion.div>
@@ -53,7 +58,7 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
         <motion.aside className="case-study-meta" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.28 }}>
           <div><span>Discipline</span><strong>{project.category}</strong></div>
           <div><span>Capabilities</span><strong>{project.technologies.slice(0, 3).join(' / ')}</strong></div>
-          <div><span>Delivery</span><strong>{hasVerifiedLiveSite ? 'Production website' : project.qaStatus === 'deployment-issue' ? 'Archived preview' : 'Product concept'}</strong></div>
+          <div><span>Delivery</span><strong>{project.qaStatus === 'live' && hasVerifiedLiveSite ? 'Production website' : project.qaStatus === 'preview' ? 'Live preview' : project.qaStatus === 'deployment-issue' ? 'Archived preview' : 'Product concept'}</strong></div>
         </motion.aside>
       </section>
 
@@ -76,6 +81,22 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
           </div>
         )}
       </section>
+
+      {project.video && (
+        <section className="case-study-video section-shell" aria-label={`${project.title} walkthrough video`}>
+          <p className="page-eyebrow">Walkthrough</p>
+          <video
+            src={project.video}
+            poster={heroImage?.src}
+            controls
+            muted
+            loop
+            playsInline
+            preload="none"
+            aria-label={`Scroll-through walkthrough of ${project.title}`}
+          />
+        </section>
+      )}
 
       <section className="case-study-body section-shell">
         <motion.div className="case-study-intro" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.25 }} variants={{ visible: { transition: { staggerChildren: 0.08 } } }}>

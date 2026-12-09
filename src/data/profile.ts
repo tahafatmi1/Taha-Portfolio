@@ -3,7 +3,7 @@ import { portraitImage } from './imageAssets'
 export const profile = {
   name: 'Taha Fatmi',
   initials: 'TF',
-  role: 'Web Developer',
+  role: 'Full-Stack Developer',
   location: 'Karachi, Pakistan',
   email: 'tahafatmi@gmail.com',
   contactHref: 'mailto:tahafatmi@gmail.com?subject=Portfolio%20project%20inquiry',

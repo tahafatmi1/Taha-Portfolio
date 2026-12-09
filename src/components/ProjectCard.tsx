@@ -36,7 +36,7 @@ function ProjectVisual({ type }: { type: NonNullable<Project['visual']> }) {
 
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
   const screenshots = project.images ?? (project.image ? [project.image] : [])
-  const hasVerifiedLiveSite = Boolean(project.liveUrl && project.qaStatus === 'live')
+  const hasVerifiedLiveSite = Boolean(project.liveUrl && (project.qaStatus === 'live' || project.qaStatus === 'preview'))
   const [screenshotIndex, setScreenshotIndex] = useState(0)
   const [isGalleryOpen, setIsGalleryOpen] = useState(false)
   const closeGallery = useCallback(() => setIsGalleryOpen(false), [])

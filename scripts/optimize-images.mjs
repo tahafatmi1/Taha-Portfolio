@@ -25,6 +25,15 @@ const galleryProjectNames = new Set([
   'uptown-admin-dashboard',
   'uptown-member-dashboard',
   'zion-construction-homepage',
+  'thomas-everette-llc-homepage',
+  'business-financial-one-homepage',
+  'az-home-loan-grant-homepage',
+  'first-choice-floor-care-homepage',
+  'montgomery-senior-daycare-homepage',
+  'la-vie-en-rose-homepage',
+  'milano-villa-homepage',
+  'one-shot-logistics-homepage',
+  'window-therm-homepage',
 ])
 
 if (!outputRoot.startsWith(`${publicRoot}${path.sep}`)) {
